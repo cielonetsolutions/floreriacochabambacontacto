@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Two Stacked Images</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .image-container {
+      width: 100%;
+      max-width: 600px; /* optional max width */
+    }
+
+    .image-container img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px; /* optional styling */
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="image-container">
+    <img src="https://floreriacochabambacatalog.s3.eu-west-2.amazonaws.com/ZZZ_Contacto01.png" alt="First Image">
+    <img src="https://floreriacochabambacatalog.s3.eu-west-2.amazonaws.com/ZZZ_Contacto02.png" alt="Second Image">
+  </div>
+</body>
+</html>
