@@ -1,36 +1,183 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Two Stacked Images</title>
-  <style>
-    body {
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floreria Cochabamba - La Florería de la Ciudad</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variables de color basadas en las imágenes (rosas, beige, marrón) */
+        :root {
+            --color-primary: #D45B8F; /* Tono de rosa fuerte */
+            --color-secondary: #F3E0E4; /* Tono de rosa claro/fondo */
+            --color-accent: #784B30; /* Marrón del texto "Floreria" */
+            --color-text: #333;
+            --color-light: #fff;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Roboto', sans-serif;
+        }
 
-    .image-container {
-      width: 100%;
-      max-width: 600px; /* optional max width */
-    }
+        /* Base Reset & Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    .image-container img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 8px; /* optional styling */
-      margin-bottom: 10px;
-    }
-  </style>
-</head>
-<body>
-  <div class="image-container">
-    <img src="https://floreriacochabambacatalog.s3.eu-west-2.amazonaws.com/ZZZ_Contacto01.png" alt="First Image">
-    <img src="https://floreriacochabambacatalog.s3.eu-west-2.amazonaws.com/ZZZ_Contacto02.png" alt="Second Image">
-  </div>
-</body>
-</html>
+        body {
+            font-family: var(--font-body);
+            line-height: 1.6;
+            color: var(--color-text);
+            background-color: var(--color-light);
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            color: var(--color-accent);
+            margin-bottom: 0.5em;
+        }
+
+        a {
+            color: var(--color-primary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: var(--color-accent);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header/Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-light) 100%);
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--color-primary);
+        }
+
+        .logo-container {
+            margin-bottom: 20px;
+        }
+
+        /* Nota: Debes asegurar que la imagen Master 2024.png se guarde como 'logo-floreria.png' */
+        .logo {
+            max-width: 250px; 
+            height: auto;
+        }
+
+        .hero-content h1 {
+            font-size: 3em;
+            color: var(--color-accent);
+        }
+
+        .hero-content h2 {
+            font-size: 1.5em;
+            color: var(--color-primary);
+            margin-top: -10px;
+        }
+
+        .service-tag {
+            background-color: var(--color-primary);
+            color: var(--color-light);
+            display: inline-block;
+            padding: 8px 15px;
+            margin-top: 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        /* General Sections */
+        section {
+            padding: 40px 0;
+        }
+
+        .about-us {
+            background-color: #F8F8F8;
+            text-align: center;
+        }
+
+        .payment-info h4 {
+            color: var(--color-primary);
+            margin-top: 20px;
+        }
+
+        /* Contact Info Section */
+        .contact-info {
+            background-color: var(--color-light);
+            padding: 40px 20px;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            font-size: 1.1em;
+        }
+
+        .contact-item .icon {
+            font-size: 1.5em;
+            margin-right: 15px;
+            color: var(--color-primary);
+        }
+
+        .contact-item p {
+            margin: 0;
+        }
+
+        .location-link a {
+            font-weight: bold;
+        }
+
+        /* QR Codes Section */
+        .qr-section {
+            background-color: var(--color-secondary);
+            text-align: center;
+        }
+
+        .qr-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); /* Mínimo 120px en móvil */
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .qr-item {
+            padding: 10px;
+            background-color: var(--color-light);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .qr-item:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Asegúrate de que tus imágenes QR estén nombradas así y sean de 100% de ancho */
+        .qr-item img {
+            width: 100%;
+            max-width: 100px;
+            height: auto;
+            margin-bottom: 5px;
+        }
+
+        .qr-item p {
+            font-size: 0.8em;
+            font-weight: bold;
+            color: var(--color-text);
+        }
+
+        /* Footer */
+        footer {
